@@ -9,7 +9,7 @@
         {{ include.note }} (点击图片跳转)
     </p>
     {% else %}
-    <img src="{{ include.link }}" alt="">
+    <img src="{{ include.link }}" alt="{{ include.alt | escape }}"{% if include.alt %} loading="lazy"{% endif %}>
     <p>
         <i class="fa-solid fa-caret-up"></i>
         {{ include.note }}

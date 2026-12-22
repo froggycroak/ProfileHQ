@@ -1,21 +1,24 @@
-// 首页顶区：1:3 左右分栏；窄屏上下堆叠
+// 首页顶区：与下方卡片网格对齐；窄屏上下堆叠
 .home-masthead {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.85rem;
+  gap: $home-grid-gap;
   margin-bottom: 0;
-  padding: 1rem 1.15rem;
-  background-color: $grey-3;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
   box-shadow: none;
   text-align: center;
 
-  @media screen and (min-width: 520px) {
-    grid-template-columns: 1fr 3fr;
-    column-gap: 1.25rem;
+  @media screen and (min-width: 601px) {
+    grid-template-columns: repeat(2, 1fr);
     align-items: center;
     text-align: left;
+  }
+
+  @media screen and (min-width: 901px) {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -23,21 +26,25 @@
   justify-self: center;
   width: 5rem;
   height: 5rem;
+  margin: 0;
   object-fit: cover;
   border-radius: 50%;
   border: 1px solid $grey-2;
   background: $white;
 
   @media screen and (min-width: 520px) {
-    width: 100%;
+    width: 7.5rem;
+    height: 7.5rem;
     max-width: 7.5rem;
-    height: auto;
-    aspect-ratio: 1;
   }
 }
 
 .home-masthead-main {
   min-width: 0;
+
+  @media screen and (min-width: 901px) {
+    grid-column: 2 / 5;
+  }
 }
 
 .home-masthead-head {
@@ -61,6 +68,11 @@
   font-weight: 400;
   line-height: 1.4;
   color: $default-tint;
+}
+
+.home-hero-subtitle--lead {
+  color: #000;
+  font-size: 0.9rem;
 }
 
 .home-intro {
@@ -94,14 +106,11 @@
 }
 
 @media screen and (min-width: 640px) {
-  .home-masthead {
-    padding: 1.15rem 1.35rem;
-  }
-
   .home-hero-name {
     font-size: 1.4rem;
   }
 
+  .home-hero-subtitle--lead,
   .home-intro {
     font-size: 0.925rem;
   }

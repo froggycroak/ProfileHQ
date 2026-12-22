@@ -217,6 +217,23 @@
     }
 }
 
+.figure-half {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+
+    .figure-full img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .figure-half {
+        width: 100%;
+    }
+}
+
 .figure-part {
     margin: 0;
 
